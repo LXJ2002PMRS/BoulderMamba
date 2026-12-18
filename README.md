@@ -72,7 +72,7 @@ Checkpoint loading is strict. Both the original `source_state_dict` / `refiner_s
 python eval.py --annotations /path/to/test.json --predictions outputs/prediction_DATE.json
 ```
 
-Evaluation uses COCO mask IoU 0.50–0.95 with `maxDets=[1,10,550]` and mask-based size groups. It prints AP, AP50, AP75, size-specific AP and AR550 as fractions, and saves a dated metrics JSON. This interface can run on CPU. Generated outputs and local inputs are excluded by `.gitignore`.
+Evaluation uses COCO mask IoU 0.50–0.95 with and mask-based size groups. It prints AP, AP50, AP75, size-specific AP and AR as fractions, and saves a dated metrics JSON. This interface can run on CPU. Generated outputs and local inputs are excluded by `.gitignore`.
 
 ## License and acknowledgments
 

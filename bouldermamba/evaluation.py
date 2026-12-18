@@ -54,7 +54,7 @@ def evaluate_masks(annotations, predictions):
                                     categories=list(truth.cats.values()), annotations=[])
             detected.createIndex()
         evaluator = COCOeval(truth, detected, 'segm')
-        evaluator.params.maxDets = [1, 10, 550]
+        evaluator.params.maxDets = [1, 10, 1000]
         evaluator.evaluate()
         evaluator.accumulate()
 
@@ -64,7 +64,7 @@ def evaluate_masks(annotations, predictions):
         values = values[values > -1]
         return float(values.mean()) if values.size else None
     # COCOeval.summarize hardcodes maxDets=100 for its first AP statistic.
-    # Read the evaluated tensors directly for the selected maxDets=550.
+    # Read the evaluated tensors directly for the selected maxDets=1000.
     return dict(
         mask_ap=mean_valid(precision[:, :, :, 0, -1]),
         ap50=mean_valid(precision[np.isclose(evaluator.params.iouThrs, .50), :, :, 0, -1]),
@@ -72,4 +72,4 @@ def evaluate_masks(annotations, predictions):
         aps=mean_valid(precision[:, :, :, 1, -1]),
         apm=mean_valid(precision[:, :, :, 2, -1]),
         apl=mean_valid(precision[:, :, :, 3, -1]),
-        ar550=mean_valid(recall[:, :, 0, -1]))
+        ar1000=mean_valid(recall[:, :, 0, -1]))
